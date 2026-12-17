@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase by Phase — An Unofficial Fan Guide to the MCU</title>
+<meta name="description" content="An unofficial, non-commercial fan guide that walks through the Marvel Cinematic Universe phase by phase, movies and series, in release order or story order.">
+<meta name="theme-color" content="#07070a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================================
+   1. TOKENS — colors and sizes live here so they're easy to change
+   ========================================================================== */
+:root {
+  --bg: #07070a;            /* page background (the animation will change this) */
+  --accent: #f3efe6;        /* current accent (the animation will change this too) */
+  --ink: #f3efe6;
+  --muted: rgba(243, 239, 230, .68);
+  --line: rgba(243, 239, 230, .14);
+  --card: rgba(255, 255, 255, .045);
+  --bar-h: 56px;
+  --display: "Big Shoulders Display", Impact, "Arial Narrow Bold", sans-serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: min(100% - 40px, 1240px);
+}
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, h4, p { margin: 0; }
+ol, ul { list-style: none; margin: 0; padding: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.wrap { width: var(--wrap); margin-inline: auto; }
+
+/* Lenis (smooth scroll) recommended rules */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+.eyebrow {
+  font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--p-accent, var(--ink));
+}
+
+/* ==========================================================================
+   3. TOP BAR (pinned label + progress line live here)
+   ========================================================================== */
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 40; height: var(--bar-h);
+  background: linear-gradient(to bottom, rgba(7, 7, 10, .82), rgba(7, 7, 10, .5));
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.bar-in { height: 100%; width: var(--wrap); margin-inline: auto; display: flex; align-items: center; gap: 16px; }
+.brand { font-family: var(--display); font-weight: 900; font-size: 1.25rem; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+.brand span { color: var(--muted); font-weight: 700; margin-left: .4em; display: none; }
+.bar-label {
+  flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 10px;
+  font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: 1rem;
+  opacity: 0;
+}
+.bar-label { transition: opacity .3s ease; }
+.bar-label.on { opacity: 1; }
+.bar-saga { display: none; color: var(--muted); font-weight: 500; }
+.bar-num { color: var(--accent); }
+.bar-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-btn {
+  margin-left: auto; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .06);
+  font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+}
+.menu-btn:hover { background: rgba(255, 255, 255, .14); }
+.bar-line { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, .1); }
+.bar-line i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* ==========================================================================
+   4. HERO
+   ========================================================================== */
+.hero {
+  position: relative; min-height: 100svh; display: flex; align-items: center;
+  padding: calc(var(--bar-h) + 32px) 0 96px; overflow: hidden; isolation: isolate;
+}
+.hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(243, 239, 230, .1); }
+.hero-ring.r1 { width: 120vmax; height: 120vmax; left: 50%; top: 55%; margin: -60vmax 0 0 -60vmax; }
+.hero-ring.r2 { width: 80vmax; height: 80vmax; left: 50%; top: 55%; margin: -40vmax 0 0 -40vmax; border-color: rgba(243, 239, 230, .16); }
+.hero-ring.r3 { width: 44vmax; height: 44vmax; left: 50%; top: 55%; margin: -22vmax 0 0 -22vmax; border-color: rgba(243, 239, 230, .08); background: radial-gradient(circle, rgba(255, 90, 71, .12), transparent 70%); }
+.hero-grid {
+  position: absolute; inset: 0; opacity: .5;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 70%); mask-image: radial-gradient(ellipse at 50% 50%, #000 0%, transparent 70%);
+}
+.hero h1 {
+  margin: 18px 0 24px; font-family: var(--display); font-weight: 900; text-transform: uppercase;
+  font-size: clamp(4.75rem, 25vw, 17rem); line-height: .82; letter-spacing: -.01em;
+}
+.hero h1 .hl { display: block; }
+.hero h1 .hl-mid { color: transparent; -webkit-text-stroke: 2px var(--ink); }
+.hero-intro { max-width: 34rem; font-size: 1.1rem; color: var(--muted); }
+.hero-chips { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip-phase {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; text-decoration: none;
+  border: 1px solid var(--line); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+}
+.chip-phase i { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.chip-phase:hover { border-color: var(--c); }
+.scroll-cue {
+  position: absolute; left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  font-size: .7rem; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); text-decoration: none;
+}
+.scroll-cue i { width: 1px; height: 44px; background: linear-gradient(to bottom, var(--ink), transparent); transform-origin: 50% 0; animation: cue 2.2s ease-in-out infinite; }
+@keyframes cue { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ==========================================================================
+   5. GUIDE / CONTROLS
+   ========================================================================== */
+.guide { padding: 64px 0 24px; }
+.guide h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2rem, 8vw, 3.25rem); line-height: .95; }
+.guide-lead { margin-top: 12px; max-width: 38rem; color: var(--muted); }
+.controls { margin-top: 28px; display: grid; gap: 20px; }
+.ctl-label { display: block; margin-bottom: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 4px; gap: 4px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, .04); }
+.seg button { padding: 10px 16px; border: 0; border-radius: 999px; background: transparent; font-size: .85rem; font-weight: 700; color: var(--muted); }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: #0a0a0a; }
+.hint { margin-top: 10px; font-size: .85rem; color: var(--muted); max-width: 36rem; }
+.legend { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .85rem; color: var(--muted); align-items: center; }
+
+/* ==========================================================================
+   6. CHAPTERS (one per phase)
+   ========================================================================== */
+.chapter { position: relative; padding: clamp(72px, 14vw, 160px) 0 clamp(40px, 8vw, 96px); background: var(--p-bg); scroll-margin-top: 0; overflow-x: clip; }
+.saga { padding-bottom: clamp(40px, 8vw, 80px); border-bottom: 1px solid var(--line); margin-bottom: clamp(48px, 9vw, 96px); }
+.saga .eyebrow { color: var(--ink); opacity: .7; }
+.saga h2 { margin-top: 12px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.5rem, 11vw, 6rem); line-height: .9; }
+.saga p.saga-blurb { margin-top: 16px; max-width: 36rem; color: var(--muted); }
+
+.ch-head { position: relative; padding: clamp(40px, 9vw, 96px) 0; margin-bottom: clamp(24px, 5vw, 56px); isolation: isolate; }
+.ch-bg { position: absolute; z-index: -2; inset: -10% -20px; overflow: hidden; border-radius: 18px; -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent); mask-image: linear-gradient(to bottom, #000 40%, transparent); }
+.ch-bg img { width: 100%; height: 100%; object-fit: cover; opacity: .28; transform: scale(1.18); }
+.ch-ghost {
+  position: absolute; z-index: -1; right: -2%; top: 50%; margin-top: -.5em; line-height: 1;
+  font-family: var(--display); font-weight: 900; font-size: clamp(11rem, 62vw, 34rem); color: var(--p-accent); opacity: .12; pointer-events: none; user-select: none;
+}
+.ch-head h3 { margin-top: 12px; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(3.5rem, 17vw, 10rem); line-height: .86; }
+.ch-tagline { margin-top: 10px; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: clamp(1.1rem, 4vw, 1.75rem); color: var(--p-accent); }
+.ch-blurb { margin-top: 20px; max-width: 34rem; color: var(--muted); font-size: 1.05rem; }
+.ch-count { margin-top: 18px; font-size: .8rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+
+.empty { padding: 28px; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); }
+
+/* ==========================================================================
+   7. TITLE CARDS
+   ========================================================================== */
+.grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+.card {
+  position: relative; display: grid; grid-template-columns: 112px 1fr; gap: 16px; padding: 12px;
+  border: 1px solid var(--line); border-radius: 16px; background: var(--card);
+}
+.poster { position: relative; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: #111; transition: transform .35s ease; }
+.poster img { width: 100%; height: 100%; object-fit: cover; }
+.poster-fallback {
+  width: 100%; height: 100%; padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--p-accent) 42%, #000), #0b0b0e 75%);
+  border: 1px solid color-mix(in srgb, var(--p-accent) 40%, transparent); border-radius: inherit;
+}
+.fb-year { font-size: .7rem; font-weight: 700; letter-spacing: .2em; opacity: .75; }
+.fb-title { font-family: var(--display); font-weight: 900; text-transform: uppercase; line-height: .92; font-size: 1.35rem; overflow-wrap: anywhere; }
+.info { min-width: 0; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tag { padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); font-size: .68rem; letter-spacing: .12em; }
+.tag-series { border-color: color-mix(in srgb, var(--p-accent) 70%, transparent); color: var(--p-accent); background: color-mix(in srgb, var(--p-accent) 12%, transparent); }
+.tag-up { background: var(--p-accent); color: #0a0a0a; border-color: var(--p-accent); }
+.card h4 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.45rem; line-height: .98; letter-spacing: .01em; text-wrap: balance; }
+.card h4 .season { display: block; margin-top: 4px; font-family: var(--body); font-size: .72rem; font-weight: 700; letter-spacing: .16em; color: var(--p-accent); }
+.sum { font-size: .92rem; color: var(--muted); }
+.note { font-size: .78rem; color: var(--muted); }
+.note summary { cursor: pointer; display: inline-block; padding: 2px 0; color: var(--p-accent); font-weight: 700; }
+.note p { margin-top: 6px; padding-left: 10px; border-left: 2px solid var(--p-accent); }
+.card.is-upcoming { border-style: dashed; border-color: color-mix(in srgb, var(--p-accent) 70%, transparent); }
+.card.is-upcoming .poster { outline: 2px dashed var(--p-accent); outline-offset: 3px; }
+
+@media (hover: hover) { .card:hover .poster { transform: translateY(-4px); } }
+
+/* ==========================================================================
+   8. MENU PANEL
+   ========================================================================== */
+.panel { position: fixed; inset: 0; z-index: 60; visibility: hidden; opacity: 0; transition: opacity .25s ease, visibility 0s linear .25s; }
+.panel.open { visibility: visible; opacity: 1; transition: opacity .25s ease; }
+.panel-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .6); }
+.panel-sheet {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(100%, 440px); overflow-y: auto; overscroll-behavior: contain;
+  padding: 20px 24px 40px; background: #0d0d12; border-left: 1px solid var(--line);
+  transform: translateX(24px); transition: transform .3s ease;
+}
+.panel.open .panel-sheet { transform: none; }
+.panel-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.panel-top h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.75rem; }
+.close { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent; font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.jump-saga { margin: 22px 0 8px; font-size: .72rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.jump-link { display: flex; align-items: center; gap: 14px; padding: 12px 4px; text-decoration: none; border-bottom: 1px solid var(--line); }
+.jump-link:hover { background: rgba(255, 255, 255, .04); }
+.jump-link i { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.jump-link b { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 1.35rem; letter-spacing: .03em; }
+.jump-link small { display: block; font-size: .78rem; color: var(--muted); }
+.jump-link.current { background: rgba(255, 255, 255, .06); }
+.panel-controls { margin-top: 32px; padding-top: 8px; border-top: 1px solid var(--line); display: grid; gap: 20px; padding-top: 24px; }
+.panel-controls .seg button { padding: 9px 13px; }
+
+/* ==========================================================================
+   9. FOOTER
+   ========================================================================== */
+.footer { padding: 96px 0 56px; border-top: 1px solid var(--line); background: #07070a; }
+.footer h2 { font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: clamp(2.25rem, 9vw, 4.5rem); line-height: .92; }
+.foot-grid { margin-top: 40px; display: grid; gap: 32px; }
+.foot-grid h3 { margin-bottom: 8px; font-size: .75rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.foot-grid p { color: var(--muted); font-size: .95rem; max-width: 34rem; }
+.foot-grid p + p { margin-top: 10px; }
+.foot-grid a { color: var(--ink); }
+.foot-small { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+/* ==========================================================================
+   10. LAPTOP AND UP
+   ========================================================================== */
+@media (min-width: 768px) {
+  :root { --bar-h: 64px; --wrap: min(100% - 80px, 1240px); }
+  .brand span { display: inline; }
+  .bar-label { margin-left: 24px; font-size: 1.15rem; }
+  .controls { grid-template-columns: auto auto; justify-content: start; gap: 40px; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 40px 28px; }
+  .card { display: block; padding: 0; border: 0; background: none; border-radius: 0; }
+  .card.is-upcoming { border: 0; }
+  .poster { border-radius: 14px; }
+  .info { padding-top: 16px; gap: 10px; }
+  .card h4 { font-size: 1.7rem; }
+  .sum { font-size: .95rem; }
+  .fb-title { font-size: 2rem; }
+  .fb-year { font-size: .8rem; }
+  .poster-fallback { padding: 18px; }
+  .foot-grid { grid-template-columns: 1fr 1fr; gap: 48px; }
+  .hero h1 .hl-mid { -webkit-text-stroke-width: 3px; }
+}
+
+/* ==========================================================================
+   10b. MOTION MODE — switched on by JavaScript only when GSAP loaded.
+   The chapters stop painting their own background so the page background
+   (which JavaScript shifts between phases) shows through.
+   ========================================================================== */
+.fx .chapter { background: transparent; }
+.guide { scroll-margin-top: var(--bar-h); }
+@media (min-width: 768px) { .bar-saga { display: inline; } }
+
+/* ==========================================================================
+   11. REDUCED MOTION — turn off every decorative animation and transition
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+
+<body id="top">
+<noscript><p style="padding:24px;text-align:center">This guide builds its pages with JavaScript. Please enable it to continue.</p></noscript>
+
+<!-- Pinned bar: phase label + progress line -->
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top">MCU<span>Fan Guide</span></a>
+    <p class="bar-label" id="barLabel"><span class="bar-num" id="barNum"></span><span class="bar-name" id="barName"></span><span class="bar-saga" id="barSaga"></span></p>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="panel">Menu</button>
+  </div>
+  <div class="bar-line" aria-hidden="true"><i id="barFill"></i></div>
+</header>
+
+<!-- Jump menu -->
+<div class="panel" id="panel" inert aria-hidden="true">
+  <div class="panel-scrim" data-close></div>
+  <div class="panel-sheet" role="dialog" aria-modal="true" aria-labelledby="panelTitle" data-lenis-prevent>
+    <div class="panel-top">
+      <h2 id="panelTitle">Jump to</h2>
+      <button class="close" type="button" data-close>Close</button>
+    </div>
+    <nav id="jumpNav" aria-label="Jump to a phase"></nav>
+    <div class="panel-controls" id="panelControls"></div>
+  </div>
+</div>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-bg" aria-hidden="true">
+      <span class="hero-grid"></span>
+      <span class="hero-ring r1"></span><span class="hero-ring r2"></span><span class="hero-ring r3"></span>
+    </div>
+    <div class="wrap">
+      <p class="eyebrow" style="--p-accent: var(--ink)">An unofficial fan guide to the Marvel Cinematic Universe</p>
+      <h1 id="heroTitle"><span class="hl">Phase</span><span class="hl hl-mid">by</span><span class="hl">Phase</span></h1>
+      <p class="hero-intro">Start in 2008 and walk through every film and Disney+ series, one chapter at a time. Switch between release order and story order, or filter down to just movies or just series.</p>
+      <nav class="hero-chips" id="heroChips" aria-label="Phases"></nav>
+    </div>
+    <a class="scroll-cue" href="#guide" aria-label="Scroll to the guide"><span>Scroll</span><i></i></a>
+  </section>
+
+  <!-- HOW TO READ -->
+  <section class="guide" id="guide" aria-labelledby="guideTitle">
+    <div class="wrap">
+      <h2 id="guideTitle">Choose your path</h2>
+      <p class="guide-lead">Release order is how audiences first saw everything. Story order sorts each phase by when events happen inside the MCU timeline. It's approximate, and fans do argue about it.</p>
+      <div class="controls" id="mainControls"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <!-- CHAPTERS are built from data.js -->
+  <div id="chapters"></div>
+</main>
+
+<p class="sr-only" id="status" role="status" aria-live="polite"></p>
+
+<!-- FOOTER -->
+<footer class="footer" id="about">
+  <div class="wrap">
+    <h2>Credits &amp; fine print</h2>
+    <div class="foot-grid">
+      <div>
+        <h3>Unofficial fan site</h3>
+        <p>This is an unofficial, non-commercial fan project made for fun and learning. It is not affiliated with, endorsed by, or sponsored by Marvel, Marvel Studios, The Walt Disney Company or Sony Pictures.</p>
+        <p>Marvel, the Marvel Cinematic Universe, and all related titles, characters and artwork are trademarks and copyrights of their respective owners. Posters and backdrops are shown only to identify each title. This site has no ads and sells nothing.</p>
+        <p>Rights holder and want something removed? Please get in touch with the site owner and it will come down.</p>
+      </div>
+      <div>
+        <h3>Images &amp; data</h3>
+        <p>This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB. Poster and backdrop images are provided by <a href="https://www.themoviedb.org" target="_blank" rel="noopener">The Movie Database (TMDB)</a>.</p>
+        <p>Titles and US release dates were checked in December 2026 against Wikipedia, Variety, Disney and Marvel.com. Upcoming dates can change, and anything marked with a note is one I wasn't fully sure about.</p>
+        <p>Built with <a href="https://gsap.com" target="_blank" rel="noopener">GSAP</a> and <a href="https://lenis.darkroom.engineering" target="_blank" rel="noopener">Lenis</a>. Fonts: Big Shoulders Display and DM Sans.</p>
+      </div>
+    </div>
+    <div class="foot-small"><span>Made by a fan, for fans.</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<!-- Libraries (if a CDN is blocked, the plain page above still works) -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1/dist/lenis.min.js"></script>
+<script src="data.js"></script>
+
+<script>
+/* ==========================================================================
+   MOTION — everything animated lives in this one block.
+   It runs BEFORE the app code below and hands it three helpers:
+     MCU_afterRender  (called after every render, builds the scroll triggers)
+     MCU_scrollTo / MCU_scrollLock / MCU_scrollBy  (smooth-scroll aware helpers)
+   Rule of the house: only transform and opacity are animated,
+   plus the background colour shift between phases (the signature moment).
+   ========================================================================== */
+(() => {
+  'use strict';
+  const gsap = window.gsap;
+  const ST = window.ScrollTrigger;
+  if (!gsap || !ST) { console.warn('GSAP did not load: showing the plain page.'); return; }
+  gsap.registerPlugin(ST);
+  ST.config({ ignoreMobileResize: true });          // stops phone address-bar jitter
+
+  const D = window.MCU_DATA;
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* Respect "reduce motion": no smooth scroll, no parallax, no reveals.
+     The colour change still happens, but snaps instead of blending. */
+  const reduceQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const reduce = reduceQuery.matches;
+  reduceQuery.addEventListener('change', () => location.reload());
+
+  root.classList.add('fx');
+
+  /* ---------- 1. Smooth scrolling (Lenis) wired into ScrollTrigger ---------- */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new window.Lenis({ lerp: 0.1 });
+    lenis.on('scroll', ST.update);                              // tell ScrollTrigger when Lenis scrolls
+    gsap.ticker.add((time) => lenis.raf(time * 1000));          // drive Lenis from GSAP's clock
+    gsap.ticker.lagSmoothing(0);
+  }
+  const barH = () => $('#bar').offsetHeight;
+  window.MCU_scrollTo = (el) => {
+    const flush = el.matches('.chapter, #about, #top');         // these sit flush to the top
+    if (lenis) lenis.scrollTo(el.matches('#top') ? 0 : el, { offset: flush ? 0 : -barH(), duration: 1.4 });
+    else el.scrollIntoView();
+  };
+  window.MCU_scrollLock = (lock) => {
+    if (lenis) (lock ? lenis.stop() : lenis.start());
+    else root.style.overflow = lock ? 'hidden' : '';
+  };
+  window.MCU_scrollBy = (dy) => {
+    if (lenis) lenis.scrollTo(window.scrollY + dy, { immediate: true, force: true });
+    else window.scrollBy(0, dy);
+  };
+
+  /* ---------- 2. THE SIGNATURE MOMENT: background colour shift ---------- */
+  // Stops: hero, phase 1..6, footer. Between two neighbours we blend by scroll progress.
+  const DARK = { bg: '#07070a', accent: '#f3efe6' };
+  const stops = [DARK, ...D.phases.map((p) => ({ bg: p.theme.bg, accent: p.theme.accent })), DARK];
+  const prog = new Array(stops.length - 1).fill(0);            // prog[i] = how far we are from stop i to stop i+1
+
+  function repaint() {
+    let k = -1;
+    for (let i = prog.length - 1; i >= 0; i--) if (prog[i] > 0) { k = i; break; }
+    const a = stops[Math.max(k, 0)], b = stops[k + 1] || stops[0];
+    const p = k < 0 ? 0 : prog[k];
+    root.style.setProperty('--bg', gsap.utils.interpolate(a.bg, b.bg, p));
+    root.style.setProperty('--accent', gsap.utils.interpolate(a.accent, b.accent, p));
+  }
+
+  /* ---------- 3. Pinned phase label + progress line ---------- */
+  const label = $('#barLabel'), num = $('#barNum'), name = $('#barName'), saga = $('#barSaga'), fill = $('#barFill');
+  let active = null;
+  const setFill = (p) => { fill.style.transform = `scaleX(${p})`; };
+  function setActive(i) {
+    if (i === active) return;
+    active = i;
+    label.classList.toggle('on', i !== null);
+    $$('.jump-link[data-phase-link]').forEach((a) => {
+      const on = i !== null && Number(a.dataset.phaseLink) === D.phases[i].id;
+      a.classList.toggle('current', on);
+      on ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current');
+    });
+    if (i === null) { setFill(0); return; }
+    const p = D.phases[i];
+    num.textContent = `Phase ${p.id}`;
+    name.textContent = p.tagline;
+    saga.textContent = D.sagas.find((s) => s.id === p.saga).name;
+    if (!reduce) gsap.fromTo(label, { y: 10 }, { y: 0, duration: 0.45, ease: 'power3.out', overwrite: true });
+  }
+
+  /* ---------- 4. Hero (runs once) ---------- */
+  if (!reduce) {
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('.hero .eyebrow', { opacity: 0, y: 20, duration: 0.8 })
+      .from('.hero h1 .hl', { opacity: 0, y: 70, duration: 1.1, stagger: 0.12 }, '-=0.5')
+      .from('.hero-intro, .hero-chips', { opacity: 0, y: 24, duration: 0.9, stagger: 0.1 }, '-=0.6')
+      .from('.scroll-cue', { opacity: 0, duration: 0.9 }, '-=0.4');
+    gsap.to('.hero .wrap', { opacity: 0, y: -60, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom 35%', scrub: true } });
+    gsap.to('.hero-bg', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  }
+
+  /* ---------- 5. Build every chapter trigger (re-run after each filter/order change) ---------- */
+  let ctx = null;
+  function build() {
+    if (ctx) ctx.revert();                       // throw away old triggers: the DOM was just rebuilt
+    prog.fill(0);
+    active = null;
+
+    ctx = gsap.context(() => {
+      const chapters = $$('.chapter');
+
+      // (a) colour shift: each chapter (and the footer) pulls the background towards its colour
+      [...chapters, $('#about')].forEach((el, i) => {
+        const update = (s) => { prog[i] = reduce ? (s.progress > 0.5 ? 1 : 0) : s.progress; repaint(); };
+        ST.create({ trigger: el, start: 'top 88%', end: 'top 30%', onUpdate: update, onRefresh: update });
+      });
+
+      chapters.forEach((el, i) => {
+        // (b) pinned label + progress line: which phase is under the middle of the screen
+        const sync = (s) => {
+          if (s.isActive) { setActive(i); setFill(s.progress); }
+          else if (active === i) setActive(null);
+        };
+        ST.create({ trigger: el, start: 'top 50%', end: 'bottom 50%', onToggle: sync, onUpdate: sync, onRefresh: sync });
+
+        if (reduce) return;
+
+        // (c) gentle parallax behind the heading: big numeral and backdrop drift at different speeds
+        const head = $('.ch-head', el);
+        const trig = { trigger: head, start: 'top bottom', end: 'bottom top', scrub: true };
+        gsap.fromTo($('.ch-ghost', el), { yPercent: -22 }, { yPercent: 22, ease: 'none', scrollTrigger: trig });
+        const bd = $('.ch-bg img', el);
+        if (bd) gsap.fromTo(bd, { yPercent: -8, scale: 1.18 }, { yPercent: 8, scale: 1.18, ease: 'none', scrollTrigger: trig });
+
+        // (d) heading text and saga banner fade up once
+        gsap.from($$('.eyebrow, h3, .ch-tagline, .ch-blurb, .ch-count', head), {
+          opacity: 0, y: 40, duration: 0.9, ease: 'power3.out', stagger: 0.08,
+          scrollTrigger: { trigger: head, start: 'top 75%', once: true }
+        });
+        const sg = $('.saga', el);
+        if (sg) gsap.from(sg.children, {
+          opacity: 0, y: 40, duration: 0.9, ease: 'power3.out', stagger: 0.1,
+          scrollTrigger: { trigger: sg, start: 'top 85%', once: true }
+        });
+      });
+
+      // (e) title cards reveal once, in small groups, as they enter the screen
+      if (!reduce) {
+        const cards = $$('.card');
+        if (cards.length) {
+          gsap.set(cards, { opacity: 0, y: 40 });
+          const reveal = (batch) => gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.09, overwrite: true });
+          ST.batch(cards, { start: 'top 90%', once: true, onEnter: reveal, onEnterBack: reveal });   // "once": each trigger removes itself after it fires
+        }
+      }
+    });
+
+    repaint();
+  }
+  window.MCU_afterRender = build;
+
+  // Fonts and images change heights a little: ask ScrollTrigger to re-measure when they settle.
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ST.refresh());
+  window.addEventListener('load', () => ST.refresh());
+})();
+</script>
+
+<script>
+/* ==========================================================================
+   APP — builds the page from data.js, handles filter / order / menu
+   ========================================================================== */
+(() => {
+  'use strict';
+
+  const D = window.MCU_DATA;
+  const IMG = D.meta.imageBase;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const byId = Object.fromEntries(D.titles.map((t) => [t.id, t]));
+  const phaseById = Object.fromEntries(D.phases.map((p) => [p.id, p]));
+  const state = { order: 'release', filter: 'all' };
+  const now = new Date();
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const pad = (n) => String(n).padStart(2, '0');
+
+  /* ---------- dates ---------- */
+  function lastMoment(t) {                       // the latest this title could be released
+    if (t.precision === 'month') {
+      const [y, m] = t.date.split('-').map(Number);
+      return new Date(Date.UTC(y, m, 0, 23, 59, 59)); // day 0 of next month = last day of this one
+    }
+    return new Date(t.date + 'T23:59:59Z');
+  }
+  const isUpcoming = (t) => lastMoment(t) > now;
+  const sortKey = (t) => (t.precision === 'month' ? t.date + '-31' : t.date);
+  function fmtDate(t) {
+    if (t.precision === 'month') return new Date(t.date + '-01T00:00:00Z').toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    return new Date(t.date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  }
+
+  /* ---------- images (lazy, several sizes) ---------- */
+  function posterHTML(t) {
+    const p = t.tmdb && t.tmdb.poster;
+    const label = t.title + (t.season ? ' season ' + t.season : '');
+    if (!p) return fallbackHTML(t);
+    const srcset = ['w185', 'w342', 'w500', 'w780'].map((w) => `${IMG}${w}${p} ${w.slice(1)}w`).join(', ');
+    return `<img src="${IMG}w342${p}" srcset="${srcset}" sizes="(min-width:1240px) 380px, (min-width:768px) 30vw, 112px" width="342" height="513" loading="lazy" decoding="async" alt="Poster for ${esc(label)}" data-id="${t.id}">`;
+  }
+  function fallbackHTML(t) {            // typographic placeholder: no characters, no logos
+    return `<div class="poster-fallback" role="img" aria-label="No poster available for ${esc(t.title)}"><span class="fb-year">${t.date.slice(0, 4)}</span><span class="fb-title">${esc(t.title)}</span></div>`;
+  }
+  function backdropHTML(p) {
+    if (!p) return '';
+    return `<img src="${IMG}w780${p}" srcset="${IMG}w780${p} 780w, ${IMG}w1280${p} 1280w" sizes="100vw" loading="lazy" decoding="async" alt="">`;
+  }
+
+  /* ---------- building the page ---------- */
+  function cardHTML(t) {
+    const up = isUpcoming(t);
+    const year = t.date.slice(0, 4);
+    return `
+    <li class="card${up ? ' is-upcoming' : ''}" data-type="${t.type}">
+      <div class="poster">${posterHTML(t)}</div>
+      <div class="info">
+        <p class="meta">
+          <time datetime="${t.date}">${up ? fmtDate(t) : year}</time>
+          <span class="tag tag-${t.type}">${t.type === 'movie' ? 'Movie' : 'Series'}</span>
+          ${t.format ? `<span class="tag">${esc(t.format)}</span>` : ''}
+          ${up ? '<span class="tag tag-up">Upcoming</span>' : ''}
+        </p>
+        <h4>${esc(t.title)}${t.season ? `<span class="season">Season ${t.season}</span>` : ''}</h4>
+        <p class="sum">${esc(t.summary)}</p>
+        ${t.check ? `<details class="note"><summary>Heads-up</summary><p>${esc(t.check)}</p></details>` : ''}
+      </div>
+    </li>`;
+  }
+
+  function titlesFor(phaseId) {
+    let list = D.titles.filter((t) => t.phase === phaseId);
+    if (state.filter !== 'all') list = list.filter((t) => t.type === (state.filter === 'movies' ? 'movie' : 'series'));
+    list.sort(state.order === 'story'
+      ? (a, b) => a.story - b.story
+      : (a, b) => sortKey(a).localeCompare(sortKey(b)) || a.story - b.story);
+    return list;
+  }
+
+  function chapterHTML(p, i) {
+    const list = titlesFor(p.id);
+    const all = D.titles.filter((t) => t.phase === p.id);
+    const saga = D.sagas.find((s) => s.id === p.saga);
+    const firstOfSaga = i === 0 || D.phases[i - 1].saga !== p.saga;
+    const bdFrom = byId[p.backdropFrom];
+    const backdrop = bdFrom && bdFrom.tmdb && bdFrom.tmdb.backdrop;
+    const upN = list.filter(isUpcoming).length;
+    const filterWord = state.filter === 'all' ? 'titles' : state.filter;
+    return `
+    <section class="chapter" id="phase-${p.id}" data-phase="${p.id}" aria-labelledby="ph-${p.id}"
+             style="--p-bg:${p.theme.bg};--p-accent:${p.theme.accent}">
+      <div class="wrap">
+        ${firstOfSaga ? `<div class="saga" data-saga="${saga.id}"><p class="eyebrow">${esc(saga.phases)}</p><h2>${esc(saga.name)}</h2><p class="saga-blurb">${esc(saga.blurb)}</p></div>` : ''}
+        <header class="ch-head">
+          <div class="ch-bg" aria-hidden="true">${backdropHTML(backdrop)}</div>
+          <span class="ch-ghost" aria-hidden="true">${pad(p.id)}</span>
+          <p class="eyebrow">Phase ${p.id} · ${esc(p.years)}</p>
+          <h3 id="ph-${p.id}">${esc(p.name)}</h3>
+          <p class="ch-tagline">${esc(p.tagline)}</p>
+          <p class="ch-blurb">${esc(p.blurb)}</p>
+          <p class="ch-count">${list.length} ${filterWord}${state.filter !== 'all' ? ` of ${all.length}` : ''}${upN ? ` · ${upN} upcoming` : ''}</p>
+        </header>
+        ${list.length
+          ? `<ol class="grid">${list.map(cardHTML).join('')}</ol>`
+          : `<p class="empty">No ${state.filter} in this phase. Choose “All” to see everything.</p>`}
+      </div>
+    </section>`;
+  }
+
+  function render() {
+    $('#chapters').innerHTML = D.phases.map(chapterHTML).join('');
+    const total = D.titles.filter((t) => state.filter === 'all' || t.type === (state.filter === 'movies' ? 'movie' : 'series')).length;
+    $('#status').textContent = `Showing ${total} titles, ${state.order} order, ${state.filter}.`;
+    if (typeof window.MCU_afterRender === 'function') window.MCU_afterRender();   // animation hooks in here later
+  }
+
+  /* ---------- controls (shown in the page AND in the menu) ---------- */
+  function controlsHTML(idp) {
+    return `
+    <div>
+      <span class="ctl-label" id="${idp}-o">Order</span>
+      <div class="seg" role="group" aria-labelledby="${idp}-o">
+        <button type="button" data-order="release">Release order</button>
+        <button type="button" data-order="story">Story order</button>
+      </div>
+    </div>
+    <div>
+      <span class="ctl-label" id="${idp}-f">Show</span>
+      <div class="seg" role="group" aria-labelledby="${idp}-f">
+        <button type="button" data-filter="all">All</button>
+        <button type="button" data-filter="movies">Movies</button>
+        <button type="button" data-filter="series">Series</button>
+      </div>
+    </div>`;
+  }
+  function syncControls() {
+    $$('[data-order]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.order === state.order)));
+    $$('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === state.filter)));
+  }
+  /* Changing a filter changes page height. Remember which phase is on screen and
+     where its top edge sits, then put it back after re-rendering so the page doesn't jump. */
+  function setState(patch) {
+    const chapters = $$('.chapter');
+    const vh = window.innerHeight;
+    let anchor = null;
+    for (const ch of chapters) {
+      const top = ch.getBoundingClientRect().top;
+      if (top <= vh * 0.4) anchor = { id: ch.id, top };
+    }
+    Object.assign(state, patch);
+    syncControls();
+    render();
+    if (anchor) {
+      const el = document.getElementById(anchor.id);
+      const delta = el.getBoundingClientRect().top - anchor.top;
+      if (delta) (window.MCU_scrollBy || window.scrollBy.bind(window, 0))(delta);
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-order]');
+    const f = e.target.closest('[data-filter]');
+    if (o) setState({ order: o.dataset.order });
+    if (f) setState({ filter: f.dataset.filter });
+  });
+
+  /* broken or missing image: swap in the typographic placeholder */
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (img.tagName !== 'IMG' || !img.dataset.id) return;
+    img.outerHTML = fallbackHTML(byId[img.dataset.id]);
+  }, true);
+
+  /* ---------- menu panel ---------- */
+  const panel = $('#panel');
+  const menuBtn = $('#menuBtn');
+  let lastFocus = null;
+
+  function buildMenu() {
+    let html = '';
+    D.sagas.forEach((s) => {
+      html += `<p class="jump-saga">${esc(s.name)}</p>`;
+      D.phases.filter((p) => p.saga === s.id).forEach((p) => {
+        html += `<a class="jump-link" href="#phase-${p.id}" data-phase-link="${p.id}" style="--c:${p.theme.accent}"><i></i><span><b>${esc(p.name)}</b><small>${esc(p.tagline)} · ${esc(p.years)}</small></span></a>`;
+      });
+    });
+    html += `<p class="jump-saga">More</p><a class="jump-link" href="#top" style="--c:#f3efe6"><i></i><span><b>Intro</b></span></a><a class="jump-link" href="#about" style="--c:#f3efe6"><i></i><span><b>Credits</b><small>Disclaimer &amp; attribution</small></span></a>`;
+    $('#jumpNav').innerHTML = html;
+    $('#panelControls').innerHTML = controlsHTML('pc');
+    $('#mainControls').innerHTML = controlsHTML('mc') + '';
+    $('#heroChips').innerHTML = D.phases.map((p) => `<a class="chip-phase" href="#phase-${p.id}" style="--c:${p.theme.accent}"><i></i>Phase ${p.id}</a>`).join('');
+    const upcoming = D.titles.filter(isUpcoming).length;
+    $('#legend').innerHTML = `<span><span class="tag">Movie</span></span><span><span class="tag tag-series" style="--p-accent:#f3efe6">Series</span></span><span><span class="tag tag-up" style="--p-accent:#f3efe6">Upcoming</span> ${upcoming ? upcoming + ' on the way' : 'nothing announced'}</span><span>${D.titles.length} titles in all</span>`;
+  }
+
+  function setMenu(open) {
+    if (open === panel.classList.contains('open')) return;
+    panel.classList.toggle('open', open);
+    panel.toggleAttribute('inert', !open);
+    panel.setAttribute('aria-hidden', String(!open));
+    menuBtn.setAttribute('aria-expanded', String(open));
+    if (window.MCU_scrollLock) window.MCU_scrollLock(open);
+    else document.documentElement.style.overflow = open ? 'hidden' : '';
+    if (open) { lastFocus = document.activeElement; $('.close', panel).focus(); }
+    else if (lastFocus) lastFocus.focus();
+  }
+  menuBtn.addEventListener('click', () => setMenu(!panel.classList.contains('open')));
+  panel.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) setMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (!panel.classList.contains('open')) return;
+    if (e.key === 'Escape') { setMenu(false); return; }
+    if (e.key === 'Tab') {                                    // keep focus inside the open menu
+      const f = $$('a[href], button', panel).filter((el) => !el.disabled);
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ---------- in-page links (works with or without smooth scroll) ---------- */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href') === '#') return;
+    const target = document.getElementById(a.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    setMenu(false);
+    requestAnimationFrame(() => {
+      if (window.MCU_scrollTo) window.MCU_scrollTo(target);
+      else target.scrollIntoView();
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
+  /* ---------- go ---------- */
+  buildMenu();
+  syncControls();
+  render();
+
+  window.MCU = { state, phases: D.phases, isUpcoming };
+})();
+</script>
+</body>
+</html>
